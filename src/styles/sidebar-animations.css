@@ -1,0 +1,94 @@
+/* Enhanced Sidebar Animations */
+
+/* Ensure backdrop-blur support */
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* Smooth scrollbar for sidebar */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 122, 158, 0.3) transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background-color: rgba(26, 122, 158, 0.3);
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(26, 122, 158, 0.5);
+}
+
+/* Enhanced glass morphism effect */
+.glass-active {
+  background: linear-gradient(135deg,
+    rgba(26, 122, 158, 0.9) 0%,
+    rgba(21, 106, 138, 0.85) 50%,
+    rgba(16, 90, 118, 0.9) 100%
+  );
+  box-shadow:
+    0 8px 32px 0 rgba(26, 122, 158, 0.2),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Prevent layout shift during animations */
+.nav-item {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Performance optimization for animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Add smooth transitions for active state */
+.nav-link-active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glow effect for active items */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(95, 166, 193, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(95, 166, 193, 0.6);
+  }
+}
+
+/* Floating particles optimization */
+.floating-particle {
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Wave effect optimization */
+.wave-effect {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}

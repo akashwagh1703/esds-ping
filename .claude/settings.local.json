@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(tree:*)",
+      "Bash(npm install)",
+      "Bash(cat:*)",
+      "Bash(npx tailwindcss:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
